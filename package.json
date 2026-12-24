@@ -1,0 +1,43 @@
+{
+  "name": "repo-dungeon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns your codebase into a playable pixel-art dungeon. The biggest file is the boss.",
+  "license": "MIT",
+  "keywords": [
+    "codebase",
+    "visualization",
+    "game",
+    "pixel-art",
+    "dungeon",
+    "refactoring",
+    "threejs",
+    "cli"
+  ],
+  "homepage": "https://samvermaaa.github.io/repo-dungeon/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samvermaaa/repo-dungeon.git"
+  },
+  "type": "module",
+  "bin": {
+    "repo-dungeon": "bin/repo-dungeon.js"
+  },
+  "files": [
+    "bin/",
+    "game/",
+    "src/",
+    "vendor/"
+  ],
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node bin/repo-dungeon.js",
+    "test": "node --test",
+    "demo": "node src/demo.js"
+  },
+  "dependencies": {
+    "@babel/parser": "7.29.17"
+  }
+}
