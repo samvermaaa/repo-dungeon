@@ -1,0 +1,11 @@
+node_modules/
+site/
+spike/
+__pycache__/
+*.blend
+*.tgz
+
+# working notes, not for readers
+docs/*
+!docs/pictures/
+docs/pictures/room-*.png
