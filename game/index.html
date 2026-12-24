@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repo Dungeon</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --ink: #140f14; --bone: #f3e5bf; --gold: #f4d05f; --wood: #512e27; --edge: #94603d; }
+  html, body { margin: 0; height: 100%; background: var(--ink); overflow: hidden; }
+  body { display: grid; place-items: center; color: var(--bone); font: 15px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  #stage { position: relative; }
+  canvas { display: block; image-rendering: pixelated; }
+  #tags { position: absolute; inset: 0; }
+  #note, #card { position: fixed; box-sizing: border-box; background: #140f14e6; pointer-events: none; }
+  #note { bottom: 14px; left: 50%; translate: -50%; width: max-content; max-width: 92vw; margin: 0; padding: 6px 14px; text-align: center; }
+  #note:empty, #card:empty { display: none; }
+  #card { right: 14px; bottom: 14px; width: min(360px, 92vw); padding: 12px 16px; border: 2px solid var(--edge); background: #241519f2; }
+  #card h2 { margin: 0 0 4px; color: var(--gold); font: inherit; font-weight: 700; overflow-wrap: anywhere; }
+  #card p { margin: 0; overflow-wrap: anywhere; }
+  #card .where { margin-top: 6px; color: #9bf8d8; }
+  #card .more { margin-top: 6px; color: #c9b08a; }
+  #screen { position: fixed; inset: 0; display: none; box-sizing: border-box; padding: 24px; overflow: auto; background: #140f14f8; }
+  #screen.on { display: grid; place-items: center; }
+  #screen .end { width: min(960px, 100%); }
+  #screen .result { width: 100%; height: auto; image-rendering: auto; }
+  #screen .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; }
+  #screen h2, #screen h3 { margin: 28px 0 4px; color: var(--gold); font: inherit; font-weight: 700; }
+  #screen h2 { font-size: 20px; }
+  #screen h3 { margin-top: 18px; }
+  #screen p { margin: 0; max-width: 70ch; }
+  #screen .told { min-height: 1.5em; color: #9bf8d8; }
+  #screen ul { margin: 0; padding: 0; list-style: none; }
+  #screen li { padding: 5px 0; border-bottom: 1px solid #3a262b; overflow-wrap: anywhere; }
+  #screen code { color: #9bf8d8; font: inherit; }
+  #screen label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 4px; cursor: pointer; }
+  button { padding: 7px 14px; border: 2px solid var(--edge); border-radius: 0; background: var(--wood); color: var(--bone); font: inherit; cursor: pointer; }
+  button:hover { background: #724430; }
+  button.main { margin-left: auto; border-color: var(--gold); background: #7b4a1e; color: #fffbe6; }
+  button.main:hover { background: #94603d; }
+  :focus-visible { outline: 3px solid #9bf8d8; outline-offset: 2px; }
+  @media (max-width: 760px) { #note { bottom: auto; top: 10px; } }
+</style>
+<div id="stage"><canvas id="view" aria-label="Repo Dungeon game"></canvas><canvas id="tags" width="480" height="270" aria-hidden="true"></canvas></div>
+<p id="note" role="status">Loading</p>
+<section id="card" role="status"></section>
+<main id="screen"></main>
+<script type="module" src="./main.js"></script>
+</html>
